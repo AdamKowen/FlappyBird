@@ -14,12 +14,13 @@ public class PipeFactory : MonoBehaviour
     void Start()
     {
         pool = new PipePool(pipePrefab, 5, 20);
-        SpawnPipe();
+        timer = 0f;
     }
 
     void Update()
     {
-        timer += Time.deltaTime;
+        if (!BirdController.started) { timer = 0f; return; }
+	    timer += Time.deltaTime;
         if (timer > maxTime)
         {
             SpawnPipe();

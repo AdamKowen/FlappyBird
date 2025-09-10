@@ -12,12 +12,15 @@ public class BirdController : MonoBehaviour
     [SerializeField] private bool tiltWithVelocity = true;
 
     private Rigidbody2D rb;
-    private bool started = false;
+    public static bool started = false;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         rb.simulated = false; //until first click dont move
+		started = false;  
+		rb.linearVelocity = Vector2.zero;
+		transform.rotation = Quaternion.identity;
     }
 
     private void Update()
