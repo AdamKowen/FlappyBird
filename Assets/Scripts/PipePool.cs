@@ -11,7 +11,7 @@ public class PipePool
             createFunc: () =>
             {
                 var obj = Object.Instantiate(prefab);
-                obj.SetActive(false);
+                obj.SetActive(false); // pooled objects start disabled
                 return obj;
             },
             actionOnGet: obj => obj.SetActive(true),
@@ -21,7 +21,7 @@ public class PipePool
             maxSize: maxSize
         );
 
-        // Prepopulate
+        // Prepopulate to avoid spikes on first spawns.
         var tmp = new GameObject[defaultSize];
         for (int i = 0; i < defaultSize; i++) tmp[i] = _pool.Get();
         for (int i = 0; i < defaultSize; i++) _pool.Release(tmp[i]);

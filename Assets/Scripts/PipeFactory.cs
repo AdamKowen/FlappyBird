@@ -11,16 +11,22 @@ public class PipeFactory : MonoBehaviour
     private float timer;
     private PipePool pool;
 
-    void Start()
+    private void Start()
     {
         pool = new PipePool(pipePrefab, 5, 20);
         timer = 0f;
     }
 
-    void Update()
+    private void Update()
     {
-        if (!BirdController.started) { timer = 0f; return; }
-	    timer += Time.deltaTime;
+        // Do nothing until the first input (bird start).
+        if (!BirdController.started)
+        {
+            timer = 0f;
+            return;
+        }
+
+        timer += Time.deltaTime;
         if (timer > maxTime)
         {
             SpawnPipe();
@@ -28,17 +34,15 @@ public class PipeFactory : MonoBehaviour
         }
     }
 
-    void SpawnPipe()
+    private void SpawnPipe()
     {
         var go = pool.Get();
         go.transform.position = transform.position +
-                                new Vector3(0, Random.Range(-height, height), 0);
+                                new Vector3(0f, Random.Range(-height, height), 0f);
 
         var mover = go.GetComponent<MovePipe>();
         mover.speed = pipeSpeed;
         mover.leftBound = leftBound;
-        
-        
-        mover.ReturnToPool = pool.Release;
+        mover.ReturnToPool = pool.Release; // set callback for recycling
     }
 }

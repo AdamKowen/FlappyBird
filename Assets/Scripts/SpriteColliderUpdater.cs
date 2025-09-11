@@ -18,6 +18,7 @@ public class SpriteColliderUpdater : MonoBehaviour
     {
         if (sr.sprite == null) return;
 
+        // Update only when the sprite asset actually changed.
         if (sr.sprite != lastSprite)
         {
             UpdateCollider();
@@ -29,6 +30,7 @@ public class SpriteColliderUpdater : MonoBehaviour
     {
         poly.pathCount = sr.sprite.GetPhysicsShapeCount();
 
+        // Copy all paths (supports multi-path shapes).
         List<Vector2> path = new List<Vector2>();
         for (int i = 0; i < sr.sprite.GetPhysicsShapeCount(); i++)
         {
