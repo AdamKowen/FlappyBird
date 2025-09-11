@@ -234,7 +234,7 @@ GameObject:
   - component: {fileID: 202163977}
   - component: {fileID: 202163976}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: Game Over
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -895,7 +895,7 @@ GameObject:
   - component: {fileID: 977239050}
   - component: {fileID: 977239051}
   m_Layer: 0
-  m_Name: image 2_0
+  m_Name: Bird
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -987,8 +987,8 @@ Transform:
   m_GameObject: {fileID: 977239044}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.056, y: 0.1169, z: 0}
-  m_LocalScale: {x: 2.6593654, y: 2.2921128, z: 1}
+  m_LocalPosition: {x: 0.0857, y: 0.1084, z: 0}
+  m_LocalScale: {x: 2.7779732, y: 2.2474165, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1040,15 +1040,18 @@ PolygonCollider2D:
   m_Points:
     m_Paths:
     - - {x: -0.25, y: 0.19}
-      - {x: -0.25, y: 0.14}
-      - {x: -0.087166384, y: 0.028723696}
-      - {x: 0.01, y: -0.17999999}
-      - {x: 0.071305245, y: -0.19301407}
-      - {x: 0.17747793, y: -0.11360569}
-      - {x: 0.25, y: -0.07529582}
-      - {x: 0.25373894, y: -0.023380242}
-      - {x: 0.090614356, y: -0.022534326}
-      - {x: -0.099999994, y: 0.18132395}
+      - {x: -0.237367, y: 0.1667692}
+      - {x: -0.17598945, y: 0.1373942}
+      - {x: -0.05468143, y: 0.028723696}
+      - {x: 0.033461366, y: -0.17107691}
+      - {x: 0.10920439, y: -0.11047566}
+      - {x: 0.16484489, y: -0.11806723}
+      - {x: 0.16447645, y: -0.059365187}
+      - {x: 0.21751505, y: -0.052988146}
+      - {x: 0.23569176, y: -0.036764838}
+      - {x: 0.08159075, y: -0.047072764}
+      - {x: 0.005928356, y: 0.051126502}
+      - {x: -0.1090236, y: 0.15901624}
   m_UseDelaunayMesh: 0
 --- !u!50 &977239049
 Rigidbody2D:
@@ -1394,8 +1397,9 @@ GameObject:
   - component: {fileID: 2075960744}
   - component: {fileID: 2075960743}
   - component: {fileID: 2075960745}
+  - component: {fileID: 2075960746}
   m_Layer: 0
-  m_Name: Mobile - Flappy Bird - Miscellaneous - Version 1.2 Sprites_2
+  m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1450,9 +1454,9 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 1.458506, y: 0.5499185}
+  m_Size: {x: 2.99416, y: 0.5492954}
   m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
+  m_SpriteTileMode: 1
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
@@ -1465,7 +1469,7 @@ Transform:
   m_GameObject: {fileID: 2075960742}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.01, y: -4.02, z: 0}
+  m_LocalPosition: {x: 2.95, y: -4.0414, z: 0}
   m_LocalScale: {x: 3.8911676, y: 3.5995517, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1505,18 +1509,40 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.004925728, y: -0.010420591}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1.7, y: 0.57}
-    newSize: {x: 1.458506, y: 0.5499185}
+    newSize: {x: 2.99416, y: 0.5492954}
     adaptiveTilingThreshold: 0.5
     drawMode: 2
-    adaptiveTiling: 0
+    adaptiveTiling: 1
   m_AutoTiling: 0
-  m_Size: {x: 1.7, y: 0.57}
+  m_Size: {x: 2.9539766, y: 0.5491589}
   m_EdgeRadius: 0
+--- !u!95 &2075960746
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075960742}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 229f70e9ccae44d74bba2f7899760189, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2107598770
 GameObject:
   m_ObjectHideFlags: 0
@@ -1580,7 +1606,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1621,7 +1647,7 @@ GameObject:
   - component: {fileID: 2131308793}
   - component: {fileID: 2131308795}
   m_Layer: 0
-  m_Name: Mobile - Flappy Bird - Miscellaneous - Version 1.2 Sprites_81
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
